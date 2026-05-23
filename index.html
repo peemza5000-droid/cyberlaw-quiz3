@@ -4,25 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Law Quiz ✨ น้องๆ สายกฎหมายไซเบอร์</title>
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mitti&family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- FontAwesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         body {
-            font-family: 'Kanit', 'Mitti', sans-serif;
+            font-family: 'Kanit', sans-serif;
             background-color: #0b0314;
             background-image: 
                 radial-gradient(at 20% 20%, rgba(244, 63, 94, 0.15) 0px, transparent 50%),
                 radial-gradient(at 80% 80%, rgba(168, 85, 247, 0.15) 0px, transparent 50%);
         }
         .cyber-card {
-            background: rgba(20, 10, 35, 0.75);
+            background: rgba(20, 10, 35, 0.85);
             border: 2px solid #ff007f;
             box-shadow: 0 0 15px rgba(255, 0, 127, 0.3), inset 0 0 15px rgba(168, 85, 247, 0.2);
             backdrop-filter: blur(10px);
@@ -30,40 +27,20 @@
         .neon-text-pink {
             text-shadow: 0 0 8px rgba(255, 0, 127, 0.6);
         }
-        .neon-text-purple {
-            text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b0314;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #a885f7;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #ff007f;
-        }
     </style>
 </head>
-<body class="text-gray-200 min-h-screen flex flex-col justify-between py-6 px-4 selection:bg-pink-500 selection:text-white">
+<body class="text-gray-200 min-h-screen flex flex-col justify-between py-6 px-4">
 
-    <!-- Header ✨ -->
     <header class="text-center my-4">
         <h1 class="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-pink-500 neon-text-pink mb-2">
-            <i class="fa-solid fa-gavel text-pink-500 animate-pulse"></i> CyberLaw Quiz ✨
+            <i class="fa-solid fa-gavel text-pink-500"></i> CyberLaw Quiz ✨
         </h1>
         <p class="text-purple-300 text-sm md:text-base tracking-wide">ตะลุยโลกกฎหมายธุรกรรมและเทคโนโลยีดิจิทัลสุดคิ้วท์</p>
     </header>
 
-    <!-- Main Container -->
     <main class="w-full max-w-3xl mx-auto flex-grow flex items-center justify-center my-6">
         
-        <!-- Screen 1: Welcome/Start Menu -->
-        <div id="start-screen" class="w-full cyber-card rounded-2xl p-6 md:p-8 text-center transition-all duration-300">
+        <div id="start-screen" class="w-full cyber-card rounded-2xl p-6 md:p-8 text-center">
             <div class="inline-block p-4 bg-purple-950/50 rounded-full border border-purple-500/30 mb-4">
                 <i class="fa-solid fa-laptop-code text-5xl text-pink-400"></i>
             </div>
@@ -73,55 +50,45 @@
                 มีเวลาให้ทำ <span class="text-yellow-400 font-bold"><i class="fa-regular fa-clock"></i> 10 นาที</span> มาลองท้าทายตัวเองกันเถอะ!
             </p>
             
-            <!-- Name Input Area -->
             <div class="max-w-xs mx-auto mb-6">
                 <label for="player-name" class="block text-left text-xs font-semibold text-purple-300 mb-2 uppercase tracking-wider">ใส่ชื่อเล่นสุดเท่ของคุณก่อนเริ่ม:</label>
                 <input type="text" id="player-name" placeholder="เช่น น้องพิม, ไอซ์ซี่..." 
                        class="w-full px-4 py-2.5 bg-black/40 border border-purple-500/50 rounded-xl text-pink-300 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-center transition-all">
             </div>
 
-            <!-- Action Buttons -->
             <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
-                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 font-semibold rounded-xl text-white transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-pink-500/20 cursor-pointer">
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 font-semibold rounded-xl text-white transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-pink-500/20">
                     <i class="fa-solid fa-play mr-2"></i>เริ่มทำข้อสอบเลย!
                 </button>
-                <button onclick="toggleLeaderboardModal(true)" class="w-full sm:w-auto px-6 py-3 bg-purple-950/60 border border-purple-500/40 text-purple-300 hover:bg-purple-900/50 rounded-xl font-medium transition-all cursor-pointer">
+                <button onclick="toggleLeaderboardModal(true)" class="w-full sm:w-auto px-6 py-3 bg-purple-950/60 border border-purple-500/40 text-purple-300 hover:bg-purple-900/50 rounded-xl font-medium transition-all">
                     <i class="fa-solid fa-trophy mr-2 text-yellow-400"></i>กระดานผู้นำ
                 </button>
             </div>
         </div>
 
-        <!-- Screen 2: Quiz Playing -->
-        <div id="quiz-screen" class="w-full cyber-card rounded-2xl p-6 md:p-8 hidden transition-all duration-300">
-            <!-- Quiz Utility Header -->
+        <div id="quiz-screen" class="w-full cyber-card rounded-2xl p-6 md:p-8 hidden">
             <div class="flex flex-wrap justify-between items-center gap-4 border-b border-purple-900/50 pb-4 mb-6">
                 <div class="text-sm md:text-base font-semibold text-purple-300 bg-purple-950/60 px-3 py-1.5 rounded-lg border border-purple-800/40">
                     ข้อที่: <span id="current-question-index" class="text-pink-400">1</span>/10
                 </div>
-                <!-- Timer -->
                 <div class="flex items-center gap-2 text-sm md:text-base font-semibold text-yellow-400 bg-yellow-950/40 px-3 py-1.5 rounded-lg border border-yellow-700/30">
-                    <i class="fa-solid fa-stopwatch animate-spin-slow"></i>
+                    <i class="fa-solid fa-stopwatch"></i>
                     เวลาที่เหลือ: <span id="timer-display">10:00</span>
                 </div>
             </div>
 
-            <!-- Progress Bar -->
             <div class="w-full bg-black/40 rounded-full h-2.5 mb-6 border border-purple-950">
                 <div id="quiz-progress" class="bg-gradient-to-r from-pink-500 to-purple-500 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
             </div>
 
-            <!-- Question Area -->
             <div class="mb-6">
                 <span id="question-category" class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-pink-950/60 text-pink-300 border border-pink-800/30 mb-3">หมวดหมู่</span>
                 <h3 id="question-text" class="text-lg md:text-xl font-medium text-gray-100 leading-relaxed">คำถามกำลังโหลด...</h3>
             </div>
 
-            <!-- Options Area -->
             <div id="options-container" class="space-y-3.5 mb-8">
-                <!-- Option buttons dynamically generated here -->
-            </div>
+                </div>
 
-            <!-- Navigation Buttons -->
             <div class="flex justify-between items-center border-t border-purple-900/50 pt-4">
                 <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-2.5 bg-black/30 border border-purple-800/40 text-purple-300 hover:bg-purple-950/40 rounded-xl font-medium text-sm transition-all disabled:opacity-30 disabled:cursor-not-allowed">
                     <i class="fa-solid fa-chevron-left mr-2"></i>ข้อก่อนหน้า
@@ -132,15 +99,13 @@
             </div>
         </div>
 
-        <!-- Screen 3: Results & Review -->
-        <div id="result-screen" class="w-full cyber-card rounded-2xl p-6 md:p-8 hidden transition-all duration-300">
+        <div id="result-screen" class="w-full cyber-card rounded-2xl p-6 md:p-8 hidden">
             <div class="text-center mb-6">
-                <div class="inline-block text-5xl mb-3 animate-bounce">👑</div>
+                <div class="inline-block text-5xl mb-3">👑</div>
                 <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400 neon-text-pink">สรุปผลคะแนนของคุณ</h2>
                 <p id="result-user-name" class="text-purple-300 mt-1 font-medium"></p>
             </div>
 
-            <!-- Score Circular Frame -->
             <div class="flex justify-center my-6">
                 <div class="w-36 h-36 rounded-full border-4 border-dashed border-pink-500 flex flex-col items-center justify-center bg-purple-950/30 shadow-lg shadow-pink-500/10">
                     <span id="final-score" class="text-4xl font-extrabold text-pink-400 neon-text-pink">0</span>
@@ -151,17 +116,73 @@
             <p id="score-comment" class="text-center text-gray-300 text-sm mb-6 bg-black/30 p-3 rounded-xl border border-purple-900/30"></p>
 
             <div class="flex flex-col sm:flex-row gap-3 justify-center mb-8">
-                <button onclick="restartQuiz()" class="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-xl font-semibold transition-all shadow-md hover:from-pink-600 hover:to-purple-700 cursor-pointer">
+                <button onclick="restartQuiz()" class="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-xl font-semibold transition-all shadow-md hover:from-pink-600 hover:to-purple-700">
                     <i class="fa-solid fa-rotate-left mr-2"></i>ลองอีกครั้ง (สุ่มใหม่)
                 </button>
-                <button onclick="toggleLeaderboardModal(true)" class="px-5 py-3 bg-purple-950/60 border border-purple-500/40 text-purple-300 hover:bg-purple-900/50 rounded-xl font-medium transition-all cursor-pointer">
+                <button onclick="toggleLeaderboardModal(true)" class="px-5 py-3 bg-purple-950/60 border border-purple-500/40 text-purple-300 hover:bg-purple-900/50 rounded-xl font-medium transition-all">
                     <i class="fa-solid fa-trophy mr-2 text-yellow-400"></i>ดูอันดับทั้งหมด
                 </button>
             </div>
 
-            <!-- Review Section Header -->
             <div class="border-t border-purple-900/50 pt-6">
                 <h3 class="text-lg font-semibold text-purple-300 mb-4"><i class="fa-solid fa-list-check mr-2"></i>เจาะลึกเฉลยข้อสอบรอบนี้</h3>
+                <div id="review-container" class="space-y-4 max-h-96 overflow-y-auto pr-1">
+                    </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="leaderboard-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="w-full max-w-md cyber-card rounded-2xl p-6 relative">
+            <button onclick="toggleLeaderboardModal(false)" class="absolute top-4 right-4 text-gray-400 hover:text-pink-400 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-4">
+                <i class="fa-solid fa-trophy text-4xl text-yellow-400 mb-2"></i>
+                <h3 class="text-xl font-bold text-pink-300">กระดานเกียรติยศสุดน่ารัก 💜</h3>
+            </div>
+            
+            <div class="bg-black/40 rounded-xl overflow-hidden border border-purple-900/50">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-purple-950/80 text-purple-300 text-xs tracking-wider uppercase border-b border-purple-900/50">
+                        <tr>
+                            <th class="px-4 py-3 text-center">อันดับ</th>
+                            <th class="px-4 py-3">ชื่อผู้เล่น</th>
+                            <th class="px-4 py-3 text-center">คะแนน</th>
+                            <th class="px-4 py-3 text-center">เวลาที่ใช้</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-tbody" class="divide-y divide-purple-950">
+                        </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <button onclick="clearLeaderboard()" class="text-xs text-red-400 hover:text-red-300 underline">
+                    <i class="fa-regular fa-trash-can mr-1"></i>ล้างประวัติอันดับทั้งหมด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-xs text-gray-500 mt-4">
+        &copy; 2026 CyberLaw Study Page for Cute Developers 🌟 Powered by Gemini
+    </footer>
+
+    <script>
+        const questionBank = [
+            { category: "ความรู้พื้นฐานเกี่ยวกับธุรกรรมทางอิเล็กทรอนิกส์", q: "ข้อใดคือความหมายที่ถูกต้องที่สุดของ 'ธุรกรรมทางอิเล็กทรอนิกส์'?", a: ["การทำกิจกรรมใดๆ ในทางแพ่งและพาณิชย์โดยใช้สื่อสารข้อมูลอิเล็กทรอนิกส์", "การซื้อขายของออนไลน์ผ่านแอปพลิเคชันมือถือเท่านั้น", "การโอนเงินผ่านระบบโมบายแบงก์กิ้ง", "การส่งอีเมลติดต่องานภาครัฐ"], correct: 0, reason: "ธุรกรรมทางอิเล็กทรอนิกส์ครอบคลุมการทำกิจกรรมใดๆ ในทางแพ่งและพาณิชย์ หรือการดำเนินงานของรัฐ โดยใช้ข้อมูลอิเล็กทรอนิกส์ทั้งหมด" },
+            { category: "พระราชบัญญัติว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์", q: "ตาม พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์ ห้ามมิให้ปฏิเสธความมีผลผูกพันทางกฎหมายของข้อความด้วยเหตุใด?", a: ["เหตุที่ข้อความนั้นส่งมาล่าช้ากว่ากำหนด", "เหตุที่ข้อความนั้นอยู่ในรูปของข้อมูลอิเล็กทรอนิกส์", "เหตุที่ไม่มีการลงนามด้วยหมึกสดบนกระดาษ", "เหตุที่คู่สัญญาอีกฝ่ายเป็นบุคคลต่างชาติ"], correct: 1, reason: "มาตรา 7 บัญญัติไว้ชัดเจนว่า ห้ามปฏิเสธความมีผลผูกพันทางกฎหมายเพียงเพราะข้อความนั้นอยู่ในรูปของข้อมูลอิเล็กทรอนิกส์" },
+            { category: "พระราชบัญญัติว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์", q: "ข้อใดถือเป็น 'ข้อมูลอิเล็กทรอนิกส์' ตามกฎหมายธุรกรรม?", a: ["ข้อความที่ถูกพิมพ์และบันทึกอยู่ในรูปแบบไฟล์ PDF หรือ Word", "กระดาษเอกสารสารบรรณทั่วไป", "ลายเซ็นที่เขียนด้วยปากกาคอแร้ง", "ตรายางประทับของบริษัททั่วไป"], correct: 0, reason: "ข้อมูลอิเล็กทรอนิกส์ คือสิ่งสารพันที่สร้าง ส่ง รับ หรือเก็บรักษาด้วยวิธีการทางอิเล็กทรอนิกส์ รวมถึงไฟล์ดิจิทัลด้วย" },
+            { category: "ความรู้พื้นฐานเกี่ยวกับธุรกรรมทางอิเล็กทรอนิกส์", q: "ประโยชน์ที่เด่นชัดที่สุดในการใช้ระบบอิเล็กทรอนิกส์แทนระบบเอกสารแบบเก่าคืออะไร?", a: ["ทำให้ข้อมูลปลอดภัย 100% ไม่มีทางถูกแฮก", "ช่วยลดต้นทุน เวลา และเพิ่มความสะดวกรวดเร็วในการประมวลผล", "ทำให้ไม่ต้องจ่ายภาษีมูลค่าเพิ่ม", "ระบบทำงานได้โดยไม่ต้องพึ่งพาระบบไฟฟ้า"], correct: 1, reason: "ช่วยประหยัดเวลา พื้นที่จัดเก็บ ลดต้นทุนกระดาษ และส่งข้อมูลข้ามประเทศได้ในเสี้ยววินาที" },
+            { category: "ลายมือชื่ออิเล็กทรอนิกส์", q: "ข้อใดจัดเป็นลายมือชื่ออิเล็กทรอนิกส์ (Electronic Signature) รูปแบบหนึ่ง?", a: ["การพิมพ์ชื่อตนเองต่อท้ายในอีเมลที่ส่งตกลงซื้อขาย", "การสแกนใบหน้าเพื่อปลดล็อกเข้าใช้งานโทรศัพท์", "การพิมพ์รหัส OTP ที่ได้รับมาเพื่อยืนยันคำสั่งซื้อ", "ถูกทุกข้อที่กล่าวมา"], correct: 3, reason: "ทั้งการพิมพ์ชื่อ อักษร สแกนชีวมิติ หรือ OTP หากทำเพื่อระบุตัวตนและแสดงเจตนายอมรับข้อความ ถือเป็นลายมือชื่ออิเล็กทรอนิกส์ทั้งหมด" },
+            { category: "ลายมือชื่ออิเล็กทรอนิกส์", q: "ลายมือชื่ออิเล็กทรอนิกส์ที่ปลอดภัย (ลายมือชื่อดิจิทัลขั้นสูง) ต้องมีลักษณะสำคัญอย่างไรตามกฎหมาย?", a: ["ต้องเชื่อมโยงไปยังเจ้าของลายมือชื่อได้ และสามารถตรวจพบการเปลี่ยนแปลงใดๆ หลังจากนั้นได้", "ต้องเขียนด้วยปากกาดิจิทัลที่มีราคาแพงเท่านั้น", "ต้องส่งคำสั่งซื้อเฉพาะเวลาทำการเท่านั้น", "ต้องได้รับการรับรองจากญาติผู้ใหญ่สนิท"], correct: 0, reason: "มาตรา 26 ระบุว่า ลายมือชื่อที่ปลอดภัยต้องเชื่อมโยงไปยังเจ้าของ และหากข้อมูลมีการเปลี่ยนแปลงหลังจากลงนาม จะต้องตรวจพบได้" },
+            { category: "การทำสัญญาออนไลน์", q: "การกดปุ่ม 'ฉันยอมรับเงื่อนไขการใช้งาน' (I Accept) ในการลงทะเบียนแอปพลิเคชัน มีผลทางกฎหมายอย่างไร?", a: ["ไม่มีผลทางกฎหมาย เพราะไม่ได้เขียนด้วยกระดาษ", "ถือเป็นคำสนองในการยอมรับเข้าทำสัญญาออนไลน์ มีผลผูกพันทางกฎหมายแล้ว", "มีผลเมื่อผู้ใช้งานอายุเกิน 20 ปีบริบูรณ์เท่านั้น", "ถือเป็นพยานวัตถุชั่วคราวเท่านั้น"], correct: 1, reason: "การกดยอมรับเป็นการแสดงเจตนาทำสัญญารูปแบบหนึ่ง (Click-wrap Agreement) ซึ่งมีผลผูกพันทันทีเมื่อระบบตอบรับ" },
+            { category: "การทำสัญญาออนไลน์", q: "สัญญาอิเล็กทรอนิกส์จะถือว่าเกิดขึ้นและมีผลสมบูรณ์เมื่อใด?", a: ["เมื่อคำเสนอและคำสนองถูกต้องตรงกันในระบบข้อมูลอิเล็กทรอนิกส์", "เมื่อมีการชำระเงินมัดจำล่วงหน้าเกินครึ่งหนึ่ง", "เมื่อผู้ซื้อแคปหน้าจอไว้เป็นหลักฐานเรียบร้อยแล้ว", "เมื่อฝ่ายภาครัฐออกใบอนุมัติสัญญานั้นให้"], correct: 0, reason: "สัญญาเกิดขึ้นเมื่อคำเสนอของฝ่ายหนึ่ง ตรงกับคำสนองของอีกฝ่ายผ่านข้อมูลอิเล็กทรอนิกส์ที่รับรู้เจตนากันอย่างถูกต้อง" },
+            { category: "การเก็บรักษาข้อมูลอิเล็กทรอนิกส์", q: "หากกฎหมายกำหนดให้ต้อง 'เก็บรักษาเอกสารต้นฉบับ' การเก็บในรูปข้อมูลอิเล็กทรอนิกส์จะยอมรับได้อย่างไร?", a: ["精度 ต้องใช้วิธีการที่เชื่อถือได้ในการคงสภาพความถูกต้องของข้อความ ตั้งแต่ตอนที่สำเร็จรูป", "ต้องปริ้นต์ออกมาใส่แฟ้มหนาๆ เท่านั้น", "ต้องเปลี่ยนเป็นไฟล์ภาพตระกูล .BMP เท่านั้น", "ต้องลบข้อความต้นฉบับทิ้งเพื่อความปลอดภัย"], correct: 0, reason: "มาตรา 12 ระบุให้คงสภาพความถูกต้องตั้งแต่สร้างขึ้น สามารถแสดงข้อความนั้นได้ในภายหลัง และใช้วิธีการที่เชื่อถือได้" },
+            { category: "ความปลอดภัยของข้อมูลทางดิจิทัล", q: "การเข้ารหัสข้อมูล (Encryption) มีประโยชน์หลักอย่างไรในการทำธุรกรรมทางอิเล็กทรอนิกส์?", a: ["ช่วยเร่งความเร็วของสัญญาณอินเทอร์เน็ต", "ช่วยรักษาความลับ ป้องกันไม่ให้บุคคลภายนอกที่ไม่ได้รับอนุญาตแอบอ่านข้อมูล", "ช่วยลด
+เจาะลึกเฉลยข้อสอบรอบนี้</h3>
                 <div id="review-container" class="space-y-4 max-h-96 overflow-y-auto pr-1">
                     <!-- Review items dynamically generated here -->
                 </div>
